@@ -105,22 +105,255 @@ export function BrowseItems({ mine = false }) {
   </>;
 }
 
+
+
 export function ItemDetails() {
   const { id } = useParams();
   const { user, token } = useAuth();
   const [item, setItem] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
-  useEffect(() => { let active = true; setItem(null); setError(''); api(`/api/items/${id}/`).then(data => { if (active) setItem(data); }).catch(err => { if (active) setError(errorText(err)); }); return () => { active = false; }; }, [id]);
+
+  useEffect(() => {
+    let active = true;
+    setItem(null);
+    setError("");
+    setSelectedPhoto(0);
+
+    api(`/api/items/${id}/`)
+      .then(data => {
+        if (active) setItem(data);
+      })
+      .catch(err => {
+        if (active) setError(errorText(err));
+      });
+
+    return () => { active = false; };
+  }, [id]);
+
   async function remove() {
-    if (!window.confirm('Delete this listing and its photos?')) return;
+    if (!window.confirm("Delete this listing and its photos?")) return;
+
     setBusy(true);
-    try { await api(`/api/items/${id}/`, { method: 'DELETE', token }); navigate('/my-listings', { state: { message: 'Listing deleted.' } }); } catch (err) { setError(errorText(err)); setBusy(false); }
+    try {
+      await api(`/api/items/${id}/`, {
+        method: "DELETE",
+        token
+      });
+
+      navigate("/my-listings", {
+        state: { message: "Listing deleted." }
+      });
+    } catch (err) {
+      setError(errorText(err));
+      setBusy(false);
+    }
   }
-  return <><Link to="/">← Browse Items</Link>{location.state?.message && <p className="success" role="status">{location.state.message}</p>}<ErrorMessage error={error} />{!item && !error && <p role="status">Loading item…</p>}{item && <div className="detail-layout"><div className="photo-gallery">{item.images.length ? item.images.map(photo => <img key={photo.id} src={photo.image} alt={item.title} />) : <div className="empty-state">No photos yet</div>}</div><article className="detail-copy"><p className="eyebrow">{item.category}</p><h1>{item.title}</h1><p className="detail-price">{item.price_per_day} <small>/ day</small></p><p>{item.location}</p><span className="availability">{item.availability ? 'Available to rent' : 'Currently unavailable'}</span><h2>About this item</h2><p className="description">{item.description}</p><p>Listed by {item.owner_name}</p><BookingForm key={item.id} item={item} />{user?.id === item.owner && <div className="actions"><Link className="button-link" to={`/items/${id}/edit`}>Edit Listing</Link><button className="danger" disabled={busy} onClick={remove}>{busy ? 'Deleting…' : 'Delete Listing'}</button></div>}</article></div>}</>;
+
+  const photos = item?.images || [];
+  const activePhoto = photos[selectedPhoto];
+
+  return (
+    <section className="rn-detail-page">
+      
+<Link className="rn-detail-back" to="/">
+  <span className="rn-back-icon" aria-hidden="true">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
+    </svg>
+  </span>
+  <span>Back to marketplace</span>
+</Link>
+
+
+      {location.state?.message && (
+        <p className="success" role="status">
+          {location.state.message}
+        </p>
+      )}
+
+      <ErrorMessage error={error} />
+
+      {!item && !error && <p>Loading item…</p>}
+
+      {item && (
+        <>
+          <div className="rn-detail-grid">
+
+            {/* LEFT — GALLERY */}
+            <div className="rn-detail-gallery">
+              <div className="rn-detail-image">
+                {activePhoto ? (
+                  <img
+                    src={activePhoto.image}
+                    alt={item.title}
+                  />
+                ) : (
+                  <div className="empty-state">
+                    No photos yet
+                  </div>
+                )}
+
+                {photos.length > 1 && (
+                  <div className="rn-gallery-controls">
+                    <button
+                      type="button"
+                      aria-label="Previous photo"
+                      onClick={() =>
+                        setSelectedPhoto(
+                          (selectedPhoto - 1 + photos.length)
+                          % photos.length
+                        )
+                      }
+                    >
+                      ‹
+                    </button>
+
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() =>
+                        setSelectedPhoto(
+                          (selectedPhoto + 1) % photos.length
+                        )
+                      }
+                    >
+                      ›
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {photos.length > 1 && (
+                <div className="rn-detail-thumbnails">
+                  {photos.map((photo, index) => (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      aria-label={`View photo ${index + 1}`}
+                      aria-pressed={selectedPhoto === index}
+                      className={
+                        selectedPhoto === index ? "selected" : ""
+                      }
+                      onClick={() => setSelectedPhoto(index)}
+                    >
+                      <img
+                        src={photo.image}
+                        alt={`${item.title} ${index + 1}`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* CENTER — PRODUCT INFORMATION */}
+            <div className="rn-detail-info">
+              <span className="rn-detail-category">
+                {item.category}
+              </span>
+
+              <h1>{item.title}</h1>
+
+              <div className="rn-detail-price">
+                {Number(item.price_per_day).toLocaleString(
+                  "en-US",
+                  { maximumFractionDigits: 2 }
+                )} ₸
+                <span> / day</span>
+              </div>
+
+              <div className="rn-detail-meta">
+                <span>⌖ {item.location}</span>
+                <span className="rn-detail-available">
+                  {item.availability
+                    ? "✓ Available to rent"
+                    : "Currently unavailable"}
+                </span>
+              </div>
+
+              <p className="rn-detail-preview">
+                {item.description}
+              </p>
+
+              <div className="rn-detail-seller">
+                <div className="rn-detail-avatar">
+                  {item.owner_name?.charAt(0).toUpperCase() || "R"}
+                </div>
+
+                <div>
+                  <small>Listed by</small>
+                  <strong>{item.owner_name}</strong>
+                </div>
+              </div>
+
+              {user?.id === item.owner && (
+                <div className="actions">
+                  <Link
+                    className="button-link"
+                    to={`/items/${id}/edit`}
+                  >
+                    Edit Listing
+                  </Link>
+
+                  <button
+                    className="danger"
+                    disabled={busy}
+                    onClick={remove}
+                  >
+                    {busy ? "Deleting…" : "Delete Listing"}
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* RIGHT — RENTAL + MOCK PAYMENT */}
+            <aside className="rn-detail-booking">
+              <BookingForm key={item.id} item={item} />
+
+              {user?.id !== item.owner && item.availability && (
+                <div className="rn-detail-demo-note">
+                  <strong>♢ Demo Payment</strong>
+                  <p>
+                    No real money will be charged.
+                    No bank card is required.
+                  </p>
+                </div>
+              )}
+            </aside>
+          </div>
+
+          {/* BOTTOM — DESCRIPTION */}
+          <section className="rn-detail-description">
+            <div>
+              <span className="rn-detail-category">
+                ITEM DETAILS
+              </span>
+
+              <h2>About this item</h2>
+              <p>{item.description}</p>
+            </div>
+          </section>
+        </>
+      )}
+    </section>
+  );
 }
+
+
 
 const initialValues = { title: '', description: '', category: '', price_per_day: '', location: '', availability: true };
 export function ListingForm() {

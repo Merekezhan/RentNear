@@ -538,3 +538,1064 @@ select:focus {
     padding-bottom: 60px;
   }
 }
+
+/* RENTNEAR MOCK PAYMENT */
+
+.rn-checkout {
+  background: #FFFFFF;
+  border: 1px solid #DCE9FF;
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 12px 35px rgba(0, 57, 184, 0.08);
+  margin-top: 24px;
+}
+
+.rn-demo-label {
+  display: inline-block;
+  background: #DCE9FF;
+  color: #0039B8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.rn-checkout h2 {
+  color: #102B70;
+  font-size: 25px;
+  margin: 18px 0 8px;
+}
+
+.rn-checkout-subtitle {
+  color: #667796;
+}
+
+.rn-checkout-summary {
+  background: #F2F6FF;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.rn-checkout-summary h3 {
+  color: #102B70;
+  margin: 0 0 18px;
+}
+
+.rn-checkout-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.rn-checkout-summary span {
+  color: #667796;
+}
+
+.rn-checkout-summary strong {
+  color: #102B70;
+}
+
+.rn-checkout-total {
+  border-top: 1px solid #DCE9FF;
+  margin-top: 12px;
+  padding-top: 18px !important;
+}
+
+.rn-checkout-total strong {
+  font-size: 23px;
+  color: #0052E8;
+}
+
+.rn-checkout-notice {
+  color: #667796;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rn-pay-button {
+  width: 100%;
+  background: #0052E8;
+  color: #FFFFFF;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.rn-pay-button:hover {
+  background: #0039B8;
+}
+
+.rn-back-button {
+  width: 100%;
+  margin-top: 10px;
+  background: transparent;
+  color: #0039B8;
+}
+
+.rn-back-button:hover {
+  background: #DCE9FF;
+}
+
+/* RENTNEAR — PRODUCT DETAILS REDESIGN */
+
+.rn-product-page {
+  padding: 10px 0 50px;
+}
+
+.rn-product-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #0039B8;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  background: #F0F5FF;
+  border: 1px solid #DCE9FF;
+  border-radius: 50px;
+  padding: 12px 20px;
+  margin-bottom: 32px;
+  transition: all 0.2s ease;
+}
+
+.rn-product-back:hover {
+  background: #DCE9FF;
+  transform: translateX(-3px);
+}
+
+.rn-product-back span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rn-product-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.rn-product-gallery {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rn-product-gallery img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  background: #F5F8FF;
+  border: 1px solid #E4ECFF;
+  border-radius: 24px;
+  padding: 12px;
+}
+
+.rn-product-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.rn-product-info h1 {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.13;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: #102B70;
+  margin: 14px 0 18px;
+}
+
+.rn-product-category {
+  display: inline-block;
+  background: #E8F0FF;
+  color: #0052E8;
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rn-product-price {
+  margin: 0 0 15px;
+  color: #0052E8;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.rn-product-price span {
+  font-size: 15px;
+  font-weight: 500;
+  color: #667796;
+}
+
+.rn-product-location {
+  color: #667796;
+  font-size: 15px;
+  margin: 0 0 18px;
+}
+
+.rn-product-right .booking-panel,
+.rn-product-right .rn-checkout {
+  margin-top: 0;
+  padding: 26px;
+  background: #FFFFFF;
+  border: 1px solid #DCE9FF;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px rgba(0, 57, 184, 0.08);
+}
+
+.rn-product-right .booking-panel h2 {
+  font-size: 22px;
+  color: #102B70;
+  margin-bottom: 12px;
+}
+
+.rn-product-right .booking-panel form {
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.rn-product-right .booking-panel form button {
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.rn-product-about {
+  background: #F5F8FF;
+  border: 1px solid #E4ECFF;
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.rn-product-about h2 {
+  font-size: 21px;
+  margin: 0 0 14px;
+  color: #102B70;
+}
+
+.rn-product-about .description {
+  color: #667796;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+.rn-product-owner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #DCE9FF;
+}
+
+.rn-owner-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  background: #0052E8;
+  font-weight: 800;
+}
+
+.rn-product-owner div {
+  display: flex;
+  flex-direction: column;
+}
+
+.rn-product-owner small {
+  color: #667796;
+}
+
+.rn-product-owner strong {
+  color: #102B70;
+}
+
+@media (max-width: 900px) {
+  .rn-product-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .rn-product-right {
+    gap: 20px;
+  }
+
+  .rn-product-gallery img {
+    max-height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .rn-product-right .booking-panel,
+  .rn-product-right .rn-checkout,
+  .rn-product-about {
+    padding: 20px;
+  }
+
+  .rn-product-info h1 {
+    font-size: 32px;
+  }
+}
+
+/* RENTNEAR PRODUCT DETAILS — THREE COLUMNS */
+
+.rn-detail-page {
+  padding: 4px 0 60px;
+}
+
+.rn-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  margin-bottom: 28px;
+  border-radius: 30px;
+  background: #eef3ff;
+  color: #0052e8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rn-detail-back:hover {
+  background: #dce9ff;
+}
+
+.rn-detail-back span {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rn-detail-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.12fr)
+    minmax(0, 0.88fr)
+    minmax(0, 0.96fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.rn-detail-grid > * {
+  min-width: 0;
+}
+
+/* GALLERY */
+
+.rn-detail-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f3f6ff;
+  border: 1px solid #e1e9ff;
+  aspect-ratio: 1 / 1.05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rn-detail-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rn-gallery-controls {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rn-gallery-controls button {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: white;
+  color: #0039b8;
+  border: 1px solid #dce9ff;
+  font-size: 25px;
+}
+
+.rn-detail-thumbnails {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding: 3px;
+}
+
+.rn-detail-thumbnails button {
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: 3px;
+  border-radius: 13px;
+  border: 2px solid transparent;
+  background: #f3f6ff;
+  overflow: hidden;
+}
+
+.rn-detail-thumbnails button.selected {
+  border-color: #0052e8;
+}
+
+.rn-detail-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+/* PRODUCT INFORMATION */
+
+.rn-detail-category {
+  display: inline-block;
+  padding: 8px 13px;
+  background: #e8f0ff;
+  color: #0052e8;
+  border-radius: 25px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.rn-detail-info h1 {
+  color: #102b70;
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: clamp(28px, 2.6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+  margin: 16px 0 22px;
+}
+
+.rn-detail-price {
+  color: #0052e8;
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.rn-detail-price span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #667796;
+}
+
+.rn-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #667796;
+}
+
+.rn-detail-available {
+  background: #e3faf2;
+  color: #00885b;
+  border-radius: 30px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rn-detail-preview {
+  margin: 25px 0;
+  line-height: 1.75;
+  font-size: 14px;
+  color: #536487;
+  overflow-wrap: anywhere;
+}
+
+.rn-detail-seller {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 20px;
+  border-top: 1px solid #dce9ff;
+}
+
+.rn-detail-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #0052e8;
+  color: white;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.rn-detail-seller > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rn-detail-seller small {
+  color: #667796;
+}
+
+.rn-detail-seller strong {
+  color: #102b70;
+}
+
+/* BOOKING PANEL */
+
+.rn-detail-booking {
+  background: #fff;
+  border: 1px solid #dce9ff;
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 16px 40px rgba(0, 57, 184, 0.09);
+}
+
+.rn-detail-booking .booking-panel,
+.rn-detail-booking .rn-checkout {
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  background: transparent;
+}
+
+.rn-detail-booking .booking-panel h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0 0 14px;
+  color: #102b70;
+}
+
+.rn-detail-booking .booking-panel form {
+  display: grid;
+  gap: 14px;
+}
+
+.rn-detail-booking .booking-panel input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.rn-detail-booking .booking-panel form button,
+.rn-detail-booking .rn-pay-button {
+  width: 100%;
+  border-radius: 15px;
+  min-height: 50px;
+  background: #0052e8;
+  color: white;
+  font-weight: 700;
+}
+
+.rn-detail-demo-note {
+  border-top: 1px solid #e1e9ff;
+  margin-top: 22px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.rn-detail-demo-note strong {
+  color: #0052e8;
+}
+
+.rn-detail-demo-note p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #667796;
+}
+
+/* DESCRIPTION BELOW */
+
+.rn-detail-description {
+  background: linear-gradient(120deg, #f0f5ff, #ffffff);
+  border: 1px solid #dce9ff;
+  padding: 34px;
+  margin-top: 44px;
+  border-radius: 26px;
+}
+
+.rn-detail-description h2 {
+  font-size: 27px;
+  margin: 15px 0;
+  color: #102b70;
+}
+
+.rn-detail-description p {
+  max-width: 800px;
+  color: #536487;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .rn-detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rn-detail-booking {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .rn-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .rn-detail-booking {
+    grid-column: auto;
+  }
+
+  .rn-detail-info h1 {
+    font-size: 32px;
+  }
+
+  .rn-detail-description {
+    padding: 24px;
+  }
+}
+
+/* Beautiful back button */
+
+.rn-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 18px 7px 7px;
+  margin-bottom: 30px;
+  border-radius: 50px;
+  background: #F0F5FF;
+  color: #0052E8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rn-detail-back .rn-back-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rn-detail-back .rn-back-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* RENTNEAR — MY BOOKINGS REDESIGN */
+
+.rn-bookings-page {
+  padding: 14px 0 60px;
+}
+
+.rn-bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.rn-bookings-header h1 {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #102B70;
+  margin: 8px 0 10px;
+}
+
+.rn-bookings-header p:last-child {
+  color: #667796;
+  font-size: 15px;
+  margin: 0;
+}
+
+.rn-bookings-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: #0052E8;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rn-bookings-explore:hover {
+  background: #0039B8;
+  color: white;
+}
+
+.rn-booking-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  padding: 14px 18px;
+  color: #08734F;
+  background: #E8FAF2;
+  margin-bottom: 24px;
+}
+
+.rn-booking-success span {
+  font-weight: 800;
+  font-size: 20px;
+}
+
+.rn-booking-success p {
+  margin: 0;
+}
+
+.rn-bookings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.rn-booking-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rn-booking-tabs button {
+  background: #F0F5FF;
+  color: #667796;
+  border-radius: 30px;
+  padding: 11px 18px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.rn-booking-tabs button.selected {
+  background: #0052E8;
+  color: #FFFFFF;
+}
+
+.rn-bookings-count {
+  color: #667796;
+  font-size: 14px;
+}
+
+.rn-bookings-list {
+  display: grid;
+  gap: 18px;
+}
+
+/* BOOKING CARD */
+
+.rn-booking-card {
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid #DCE9FF;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(0, 57, 184, 0.045);
+  transition: box-shadow 0.2s ease;
+}
+
+.rn-booking-card:hover {
+  box-shadow: 0 15px 36px rgba(0, 57, 184, 0.10);
+}
+
+.rn-booking-top {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.rn-booking-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 155px;
+  width: 165px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F2F6FF;
+  color: #667796;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.rn-booking-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rn-booking-content {
+  min-width: 0;
+}
+
+.rn-booking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rn-booking-id {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: #667796;
+}
+
+.rn-booking-status {
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #EDF1F8;
+  color: #536487;
+}
+
+.rn-booking-status.status-confirmed {
+  background: #E1FAEF;
+  color: #087A52;
+}
+
+.rn-booking-status.status-cancelled {
+  background: #FFF0F0;
+  color: #C53A3A;
+}
+
+.rn-booking-status.status-completed {
+  background: #E8F0FF;
+  color: #0052E8;
+}
+
+.rn-booking-content h2 {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 9px 0 6px;
+}
+
+.rn-booking-content h2 a {
+  color: #102B70;
+  text-decoration: none;
+}
+
+.rn-booking-content h2 a:hover {
+  color: #0052E8;
+}
+
+.rn-booking-owner {
+  color: #667796;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.rn-booking-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 50px;
+}
+
+.rn-booking-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rn-detail-label {
+  font-size: 12px;
+  color: #667796;
+}
+
+.rn-booking-details strong {
+  font-size: 14px;
+  color: #102B70;
+}
+
+.rn-booking-details .rn-booking-price {
+  font-size: 20px;
+  color: #0052E8;
+  font-weight: 800;
+}
+
+/* CARD FOOTER */
+
+.rn-booking-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  border-top: 1px solid #E8EEFC;
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.rn-payment-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rn-payment-info > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #E1FAEF;
+  color: #087A52;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.rn-payment-info div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rn-payment-info strong {
+  font-size: 13px;
+  color: #102B70;
+}
+
+.rn-payment-info small {
+  color: #667796;
+  font-size: 11px;
+}
+
+.rn-booking-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rn-booking-actions a,
+.rn-booking-actions button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 39px;
+  padding: 9px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.rn-booking-actions a {
+  color: #0052E8;
+  background: #E8F0FF;
+}
+
+.rn-booking-actions a:hover {
+  background: #DCE9FF;
+}
+
+.rn-booking-actions button {
+  background: #FFFFFF;
+  color: #C53A3A;
+  border: 1px solid #FFDADA;
+}
+
+.rn-booking-actions button:hover {
+  background: #FFF0F0;
+}
+
+.rn-booking-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rn-booking-dispute {
+  margin: 16px 0 0;
+  padding: 12px;
+  background: #FFF3E5;
+  color: #945000;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .rn-bookings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rn-booking-card {
+    padding: 15px;
+  }
+
+  .rn-booking-top {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .rn-booking-photo {
+    width: 105px;
+    height: 115px;
+  }
+
+  .rn-booking-content h2 {
+    font-size: 16px;
+  }
+
+  .rn-booking-details {
+    gap: 14px;
+  }
+
+  .rn-booking-bottom {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .rn-booking-top {
+    grid-template-columns: 1fr;
+  }
+
+  .rn-booking-photo {
+    width: 100%;
+    height: 180px;
+  }
+}
+
