@@ -80,8 +80,23 @@ export function BrowseItems({ mine = false }) {
 
         <div className="rn-hero-actions">
           <a className="rn-primary" href="#explore-items">
-            Explore Items →
-          </a>
+  Explore Items
+  <svg
+    className="rn-explore-arrow"
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14" />
+    <path d="m12 5 7 7-7 7" />
+  </svg>
+</a>
 
           <Link className="rn-outline" to="/items/new">
             List Your Item

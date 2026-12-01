@@ -1599,3 +1599,115 @@ select:focus {
   }
 }
 
+/* PRODUCT DETAILS — BETTER TYPOGRAPHY */
+
+/* Back to marketplace */
+.rn-detail-back {
+  font-size: 13px;
+  gap: 9px;
+  padding: 5px 15px 5px 5px;
+}
+
+.rn-detail-back .rn-back-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.rn-detail-back .rn-back-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Product title */
+.rn-detail-info h1 {
+  font-size: clamp(25px, 2.2vw, 34px);
+  line-height: 1.2;
+  margin: 13px 0 16px;
+}
+
+/* Price */
+.rn-detail-price {
+  font-size: 27px;
+  margin-bottom: 16px;
+}
+
+.rn-detail-price span {
+  font-size: 13px;
+}
+
+/* Category */
+.rn-detail-category {
+  font-size: 10px;
+  padding: 7px 11px;
+}
+
+/* Location and availability */
+.rn-detail-meta {
+  font-size: 13px;
+  gap: 10px;
+}
+
+.rn-detail-available {
+  font-size: 11px;
+  padding: 7px 11px;
+}
+
+/* Description */
+.rn-detail-preview {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 18px 0;
+}
+
+@media (max-width: 700px) {
+  .rn-detail-info h1 {
+    font-size: 27px;
+  }
+}
+/* Smaller Back to marketplace text */
+
+.rn-detail-back {
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Back to marketplace — smaller bold text */
+.rn-detail-back {
+  font-size: 12px;
+  font-weight: 700;
+}
+.rn-detail-back > span:last-child {
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Explore Items arrow */
+
+.rn-primary {
+  gap: 10px;
+}
+
+.rn-explore-arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.rn-primary:hover .rn-explore-arrow {
+  transform: translateX(4px);
+}
+/* My Bookings — Explore items arrow */
+
+.rn-bookings-explore {
+  gap: 10px;
+}
+
+.rn-bookings-arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.rn-bookings-explore:hover .rn-bookings-arrow {
+  transform: translateX(4px);
+}
