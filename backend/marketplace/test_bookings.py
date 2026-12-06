@@ -105,8 +105,17 @@ class BookingApiTests(APITestCase):
         self.client.force_authenticate(self.stranger)
         self.assertEqual(self.client.get('/api/bookings/').data['count'], 0)
         self.assertEqual(self.client.get(f'/api/bookings/{booking_id}/').status_code, 404)
-        for operation in ('cancel', 'complete', 'open-dispute'):
-            self.assertEqual(self.operation(booking_id, operation).status_code, 404)
+        for operation in ('cancel', 'complete'):
+            self.assertEqual(
+                self.operation(booking_id, operation).status_code,
+                404
+            )
+
+        self.assertEqual(
+            self.operation(booking_id, 'open-dispute').status_code,
+            400
+        )
+
         self.client.force_authenticate(self.renter)
         self.assertEqual(self.client.patch(f'/api/bookings/{booking_id}/', {'status': 'completed'}, format='json').status_code, 405)
         self.assertEqual(self.client.delete(f'/api/bookings/{booking_id}/').status_code, 405)
@@ -146,18 +155,19 @@ class BookingApiTests(APITestCase):
             self.assertEqual(self.operation(booking_id, 'cancel').status_code, 400)
         self.assertEqual(MockPayment.objects.get(booking_id=booking_id).state, 'held')
 
-    def test_dispute_keeps_hold_active_and_blocks_release_or_cancel(self):
+    def test_legacy_dispute_endpoint_disabled(self):
         booking_id = self.book().data['id']
-        self.assertEqual(self.operation(booking_id, 'open-dispute').status_code, 400)
-        with patch('marketplace.booking_services.timezone.localdate', return_value=self.start):
-            response = self.operation(booking_id, 'open-dispute')
-            self.assertEqual(response.status_code, 200, response.data)
-            self.assertTrue(response.data['dispute_open'])
-        self.client.force_authenticate(self.owner)
-        with patch('marketplace.booking_services.timezone.localdate', return_value=self.end+timedelta(days=1)):
-            self.assertEqual(self.operation(booking_id, 'complete').status_code, 400)
-            self.assertEqual(self.operation(booking_id, 'cancel').status_code, 400)
-        self.assertEqual(MockPayment.objects.get(booking_id=booking_id).state, 'held')
+
+        response = self.operation(booking_id, 'open-dispute')
+
+        self.assertEqual(response.status_code, 400)
+
+        booking = Booking.objects.get(pk=booking_id)
+        self.assertFalse(booking.dispute_open)
+        self.assertEqual(
+            MockPayment.objects.get(booking_id=booking_id).state,
+            'held'
+        )
 
     def test_atomic_rollback_if_payment_creation_fails(self):
         with patch('marketplace.booking_services.MockPayment.objects.create', side_effect=RuntimeError('simulated failure')):

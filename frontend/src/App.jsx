@@ -4,6 +4,7 @@ import { MarketplaceLayout, BrowseItems, ItemDetails, ListingForm } from "./page
 import MyBookings from "./pages/Bookings";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
+import AdminDisputes from "./pages/AdminDisputes";
 
 export default function App() {
   return (
@@ -11,6 +12,14 @@ export default function App() {
       <Route element={<MarketplaceLayout />}>
         <Route path="/" element={<BrowseItems />} />
         <Route path="/my-bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
+        <Route
+          path="/admin/disputes"
+          element={
+            <ProtectedRoute>
+              <AdminDisputes />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/my-listings" element={<ProtectedRoute><BrowseItems mine /></ProtectedRoute>} />
         <Route path="/items/new" element={<ProtectedRoute><ListingForm key="new" /></ProtectedRoute>} />
         <Route path="/items/:id/edit" element={<ProtectedRoute><ListingForm key="edit" /></ProtectedRoute>} />

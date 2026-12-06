@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, parseApiErrors } from '../api';
 import { useAuth } from '../auth';
+import ConditionPhotos from "../components/ConditionPhotos";
+import DisputeForm from "../components/DisputeForm";
+import DisputeDetails from "../components/DisputeDetails";
 
 function message(error) {
   if (!error.data) return error.message;
@@ -361,8 +364,7 @@ export default function MyBookings() {
   async function transition(booking, operation) {
     const prompts = {
       cancel: "Cancel this booking and its simulated payment hold?",
-      "open-dispute":
-        "Flag an open dispute? The mock hold will remain active until the dispute is resolved by support.",
+
     };
 
     if (
@@ -397,8 +399,7 @@ export default function MyBookings() {
           "Booking cancelled. The simulated hold is cancelled.",
         complete:
           "Rental completed. The simulated hold is released.",
-        "open-dispute":
-          "Dispute flagged. The simulated hold remains active.",
+
       };
 
       setSuccess(messages[operation]);
@@ -648,28 +649,17 @@ export default function MyBookings() {
                             </button>
                           )}
 
-                        {active &&
-                          !booking.dispute_open &&
-                          today() >= booking.start_date && (
-                            <button
-                              type="button"
-                              disabled={busy}
-                              onClick={() =>
-                                transition(booking, "open-dispute")
-                              }
-                            >
-                              Flag dispute
-                            </button>
-                          )}
+                        <DisputeForm
+                          booking={booking}
+                          onSubmitted={() => setRevision(value => value + 1)}
+                        />
                       </div>
                     </div>
 
-                    {booking.dispute_open && (
-                      <p className="rn-booking-dispute">
-                        Open dispute — the simulated hold remains active
-                        until resolution.
-                      </p>
-                    )}
+
+                    <DisputeDetails booking={booking} revision={revision} />
+                    <ConditionPhotos booking={booking} />
+
                   </article>
                 );
               })}
@@ -702,4 +692,3 @@ export default function MyBookings() {
     </section>
   );
 }
-

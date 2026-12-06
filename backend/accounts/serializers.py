@@ -7,7 +7,8 @@ from accounts.models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "name", "email", "phone")
+        fields = ("id", "name", "email", "phone", "is_staff")
+        read_only_fields = ("is_staff",)
 
 
 class RegisterSerializer(serializers.ModelSerializer):

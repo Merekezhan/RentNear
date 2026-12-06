@@ -91,3 +91,107 @@ class MockPayment(models.Model):
 
     class Meta:
         constraints = [models.CheckConstraint(check=models.Q(amount__gte=0), name='mock_payment_amount_non_negative')]
+
+
+class BookingConditionPhoto(models.Model):
+    class Stage(models.TextChoices):
+        BEFORE = "before", "Before rental"
+        AFTER = "after", "After rental"
+
+    booking = models.ForeignKey(
+        Booking,
+        on_delete=models.CASCADE,
+        related_name="condition_photos",
+    )
+
+    stage = models.CharField(
+        max_length=10,
+        choices=Stage.choices,
+    )
+
+    image = models.ImageField(
+        upload_to="booking_conditions/%Y/%m/",
+        max_length=500,
+    )
+
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["booking", "stage"],
+                name="unique_booking_condition_stage",
+            )
+        ]
+        ordering = ["created_at"]
+
+
+class Dispute(models.Model):
+
+    class Reason(models.TextChoices):
+        DAMAGED = "damaged", "Item damaged"
+        NOT_AS_DESCRIBED = "not_as_described", "Not as described"
+        NOT_RETURNED = "not_returned", "Item not returned"
+        OTHER = "other", "Other"
+
+    class Status(models.TextChoices):
+        OPEN = "open", "Open"
+        RESOLVED = "resolved", "Resolved"
+
+    class Resolution(models.TextChoices):
+        RELEASE = "release", "Release mock payment"
+        REFUND = "refund", "Cancel mock payment"
+
+    booking = models.OneToOneField(
+        Booking,
+        on_delete=models.PROTECT,
+        related_name="dispute",
+    )
+
+    reported_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="reported_disputes",
+    )
+
+    reason = models.CharField(
+        max_length=30,
+        choices=Reason.choices,
+    )
+
+    description = models.TextField()
+
+    evidence = models.ImageField(
+        upload_to="disputes/%Y/%m/",
+        max_length=500,
+        blank=True,
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.OPEN,
+    )
+
+    resolution = models.CharField(
+        max_length=20,
+        choices=Resolution.choices,
+        blank=True,
+    )
+
+    resolution_note = models.TextField(blank=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    resolved_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    def __str__(self):
+        return f"Dispute #{self.id} — Booking #{self.booking_id}"
